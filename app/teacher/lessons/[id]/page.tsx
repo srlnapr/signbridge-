@@ -10,13 +10,14 @@ export async function generateStaticParams() {
   return DEMO_LESSONS.map((l) => ({ id: l.id }));
 }
 
-export default function TeacherLessonDetailPage({ params }: { params: { id: string } }) {
-  const lesson = DEMO_LESSONS.find((l) => l.id === params.id);
+export default async function TeacherLessonDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const lesson = DEMO_LESSONS.find((l) => l.id === id);
   if (!lesson) notFound();
 
-  const subtitles = DEMO_SUBTITLES.filter((s) => s.lesson_id === params.id);
-  const vocabulary = DEMO_VOCABULARY.filter((v) => v.lesson_id === params.id);
-  const quizzes = DEMO_QUIZZES.filter((q) => q.lesson_id === params.id);
+  const subtitles = DEMO_SUBTITLES.filter((s) => s.lesson_id === id);
+  const vocabulary = DEMO_VOCABULARY.filter((v) => v.lesson_id === id);
+  const quizzes = DEMO_QUIZZES.filter((q) => q.lesson_id === id);
 
   return (
     <div>
